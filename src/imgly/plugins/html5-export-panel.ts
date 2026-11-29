@@ -96,10 +96,13 @@ export class Html5ExportPanelPlugin implements EditorPlugin {
           variant: 'regular',
           label: 'common.export',
           onClick: () => {
-            if (cesdk.ui.isPanelOpen('//ly.img.panel/html5-export')) {
-              cesdk.ui.closePanel('//ly.img.panel/html5-export');
+            if (
+              cesdk.panels.getState('//ly.img.panel/html5-export').status !==
+              'closed'
+            ) {
+              cesdk.panels.close('//ly.img.panel/html5-export');
             } else {
-              cesdk.ui.openPanel('//ly.img.panel/html5-export');
+              cesdk.panels.open('//ly.img.panel/html5-export');
             }
           }
         });
@@ -295,10 +298,11 @@ export class Html5ExportPanelPlugin implements EditorPlugin {
     );
 
     // Set panel position
-    cesdk.ui.setPanelPosition(
-      '//ly.img.panel/html5-export',
-      'right' as 'left' | 'right'
-    );
+    cesdk.panels.configure('//ly.img.panel/html5-export', {
+      // A function picks the slot per layout; 'compact' is a phone-sized editor
+      slot: ({ layout }) =>
+        layout === 'compact' ? 'ly.img.panels.bottom' : 'ly.img.panels.end'
+    });
 
     // Insert to navigation bar
     cesdk.ui.insertOrderComponent(
