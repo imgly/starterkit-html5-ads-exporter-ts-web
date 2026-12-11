@@ -26,6 +26,7 @@ import {
   StickerAssetSource,
   TextAssetSource,
   TextComponentAssetSource,
+  TransitionsAssetSource,
   TypefaceAssetSource,
   UploadAssetSources,
   VectorShapeAssetSource,
@@ -123,6 +124,9 @@ export async function initHtml5ExporterEditor(cesdk: CreativeEditorSDK) {
 
     // Text components (pre-designed text layouts)
     cesdk.addPlugin(new TextComponentAssetSource()),
+
+    // Transition presets for the cuts between clips
+    cesdk.addPlugin(new TransitionsAssetSource()),
 
     // Typeface/font assets
     cesdk.addPlugin(new TypefaceAssetSource()),
